@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // console.log("REACT_APP_API_URL env:", process.env.REACT_APP_API_URL);
 // Dynamic API URL - use REACT_APP_API_URL from .env (CRA format)
-export const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://medo-shield-ai-k6aa.onrender.com';
+export const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://medo-shield-ai-2-o.onrender.com';
 // console.log("Using API Base URL:", API_BASE_URL);
 
 const api = axios.create({
