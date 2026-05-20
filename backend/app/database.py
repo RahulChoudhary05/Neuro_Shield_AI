@@ -144,12 +144,14 @@ class Database:
                     print(f"   2. Verify credentials are correct")
                     print(f"   3. Check firewall allows port 27017")
                     print(f"   4. Ensure IP whitelist includes your IP (0.0.0.0/0 or specific)")
-                    
-                    # CRITICAL: Raise error instead of demo mode
-                    raise RuntimeError(
-                        f"Cannot start application: MongoDB Atlas connection failed. "
-                        f"Error: {error_type} - {error_msg}"
-                    )
+
+                    # Fall back to the in-memory demo database so the API can still start locally.
+                    cls.client = DemoDatabase()
+                    cls.db = cls.client
+                    cls.demo_mode = True
+                    print(f"\n⚠ Starting in demo mode: {error_type} - {error_msg}")
+                    print(f"⚠ The app will run with in-memory data until MongoDB is available.\n")
+                    return
 
     @classmethod
     def get_db(cls):
